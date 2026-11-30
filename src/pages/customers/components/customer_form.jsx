@@ -61,6 +61,7 @@ function CustomerForm({ customer, onSubmit, onCancel }) {
                     </label>
 
                     <input
+                        className="form-control"
                         id="customer-name"
                         type="text"
                         value={name}
@@ -75,6 +76,7 @@ function CustomerForm({ customer, onSubmit, onCancel }) {
                     </label>
 
                     <input
+                        className="form-control"
                         id="customer-phone"
                         type="tel"
                         dir="ltr"
@@ -92,6 +94,7 @@ function CustomerForm({ customer, onSubmit, onCancel }) {
                     </label>
 
                     <input
+                        className="form-control"
                         id="customer-email"
                         type="email"
                         value={email}

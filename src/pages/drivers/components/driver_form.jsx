@@ -85,6 +85,7 @@ function DriverForm({ onSubmit, onCancel }) {
                     </label>
 
                     <input
+                        className="form-control"
                         id="driver-email"
                         type="email"
                         value={email}
@@ -104,6 +105,7 @@ function DriverForm({ onSubmit, onCancel }) {
                     </label>
 
                     <input
+                        className="form-control"
                         id="driver-starting-balance"
                         type="number"
                         min="0"

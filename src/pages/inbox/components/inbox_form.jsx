@@ -82,6 +82,7 @@ function InboxForm({
                     </label>
 
                     <input
+                        className="form-control"
                         id="inbox-title"
                         type="text"
                         value={title}
@@ -101,6 +102,7 @@ function InboxForm({
                     </label>
 
                     <textarea
+                        className="form-control"
                         id="inbox-message"
                         value={message}
                         onChange={(event) =>

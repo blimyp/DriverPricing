@@ -231,30 +231,7 @@
     align-items: center;
     gap: 10px;
 
-    min-height: 50px;
-    padding: 0 14px;
-
     color: #6b817d;
-    background: #f7fbfa;
-    border: 1px solid #dcece7;
-    border-radius: 14px;
-
-    transition:
-        border-color 0.2s ease,
-        box-shadow 0.2s ease,
-        background-color 0.2s ease;
-}
-
-.transactionInputWrapper:focus-within {
-    background: #ffffff;
-
-    border-color:
-        rgba(var(--transaction-accent-rgb),
-            0.65);
-
-    box-shadow:
-        0 0 0 4px rgba(var(--transaction-accent-rgb),
-            0.1);
 }
 
 .transactionInputWrapper input,
@@ -272,17 +249,12 @@
 }
 
 .transactionInputWrapper input {
-    min-height: 48px;
-}
-
-.transactionInputWrapper input::placeholder,
-.transactionInputWrapper textarea::placeholder {
-    color: #9bacaa;
+    padding: 0;
+    line-height: 1.5;
 }
 
 .transactionTextareaWrapper {
     align-items: flex-start;
-    padding-top: 14px;
 }
 
 .transactionTextareaWrapper textarea {

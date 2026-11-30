@@ -34,8 +34,6 @@
 
 .vehicle-form-field-missing input:focus {
     border-color: var(--red, #d64545);
-
-    box-shadow: 0 0 0 4px rgba(214, 69, 69, 0.14);
 }
 
 .vehicle-form-hint-icon {

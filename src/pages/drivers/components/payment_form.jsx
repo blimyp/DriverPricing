@@ -125,6 +125,7 @@ function PaymentForm({
                     </label>
 
                     <select
+                        className="form-control"
                         id="payment-driver"
                         value={driverId}
                         onChange={(event) =>
@@ -155,6 +156,7 @@ function PaymentForm({
                     </label>
 
                     <input
+                        className="form-control"
                         id="payment-date"
                         type="date"
                         value={paymentDate}
@@ -174,6 +176,7 @@ function PaymentForm({
 
                     <div className="drivers-form-price-wrapper">
                         <input
+                            className="form-control"
                             id="payment-amount"
                             type="number"
                             min="0.01"
@@ -199,6 +202,7 @@ function PaymentForm({
                     </label>
 
                     <textarea
+                        className="form-control"
                         id="payment-description"
                         value={description}
                         onChange={(event) =>

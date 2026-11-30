@@ -49,88 +49,6 @@
     font-weight: 600;
 }
 
-.drivers-form-field input,
-.drivers-form-field select,
-.drivers-form-field textarea {
-    width: 100%;
-
-    box-sizing: border-box;
-
-    padding: 11px 14px;
-
-    border: 1.5px solid #e3ebe9;
-    border-radius: 12px;
-
-    background: #f7faf9;
-    color: var(--text-dark);
-
-    font: inherit;
-
-    outline: none;
-
-    transition:
-        background 0.2s ease,
-        border-color 0.2s ease,
-        box-shadow 0.2s ease;
-}
-
-.drivers-form-field input::placeholder,
-.drivers-form-field textarea::placeholder {
-    color: #a3b5b1;
-}
-
-.drivers-form-field input:hover:not(:disabled),
-.drivers-form-field select:hover:not(:disabled),
-.drivers-form-field textarea:hover:not(:disabled) {
-    border-color: #cfe0dc;
-}
-
-.drivers-form-field input:focus,
-.drivers-form-field select:focus,
-.drivers-form-field textarea:focus {
-    border-color: var(--primary);
-
-    background: #ffffff;
-
-    box-shadow: 0 0 0 4px rgba(0, 184, 135, 0.12);
-}
-
-.drivers-form-field input:disabled,
-.drivers-form-field select:disabled,
-.drivers-form-field textarea:disabled {
-    background: #eef3f2;
-    color: var(--text);
-
-    cursor: not-allowed;
-}
-
-.drivers-form-field input[type="email"],
-.drivers-form-field input[type="number"] {
-    direction: ltr;
-    text-align: right;
-}
-
-.drivers-form-field select {
-    padding-left: 38px;
-
-    appearance: none;
-    -webkit-appearance: none;
-
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b7f7d' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: left 14px center;
-
-    cursor: pointer;
-}
-
-.drivers-form-field textarea {
-    min-height: 96px;
-
-    resize: vertical;
-
-    line-height: 1.5;
-}
-
 .drivers-form-price-wrapper {
     position: relative;
 }
@@ -355,17 +273,6 @@
 
     .drivers-form-field {
         gap: 5px;
-    }
-
-    .drivers-form-field input,
-    .drivers-form-field select,
-    .drivers-form-field textarea {
-        padding-top: 8px;
-        padding-bottom: 8px;
-    }
-
-    .drivers-form-field textarea {
-        min-height: 70px;
     }
 
     .drivers-form-actions {

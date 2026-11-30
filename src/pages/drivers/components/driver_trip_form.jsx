@@ -150,6 +150,7 @@ function DriverTripForm({
                     </label>
 
                     <select
+                        className="form-control"
                         id="trip-driver"
                         value={driverId}
                         onChange={(event) =>
@@ -180,6 +181,7 @@ function DriverTripForm({
                     </label>
 
                     <input
+                        className="form-control"
                         id="trip-date"
                         type="date"
                         value={tripDate}
@@ -199,6 +201,7 @@ function DriverTripForm({
 
                     <div className="drivers-form-price-wrapper">
                         <input
+                            className="form-control"
                             id="trip-price"
                             type="number"
                             min="0.01"
@@ -243,6 +246,7 @@ function DriverTripForm({
                     </label>
 
                     <textarea
+                        className="form-control"
                         id="trip-description"
                         value={description}
                         onChange={(event) =>

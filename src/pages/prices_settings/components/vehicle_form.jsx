@@ -247,6 +247,7 @@ function VehicleForm({ vehicle = null, onSubmit, onCancel }) {
                         </label>
 
                         <input
+                            className="form-control"
                             id="vehicle-name"
                             type="text"
                             placeholder="לדוגמה: אוטובוס 12-345-67"
@@ -265,6 +266,7 @@ function VehicleForm({ vehicle = null, onSubmit, onCancel }) {
                         </label>
 
                         <select
+                            className="form-control"
                             id="vehicle-type"
                             value={values.vehicle_type}
                             onChange={(event) =>
@@ -298,6 +300,7 @@ function VehicleForm({ vehicle = null, onSubmit, onCancel }) {
                         </label>
 
                         <input
+                            className="form-control"
                             id="vehicle-manufacture_year"
                             type="number"
                             min="1980"
@@ -353,6 +356,7 @@ function VehicleForm({ vehicle = null, onSubmit, onCancel }) {
 
                                 <div className="drivers-form-price-wrapper">
                                     <input
+                                        className="form-control"
                                         id={`vehicle-${field.key}`}
                                         type="number"
                                         min="0"

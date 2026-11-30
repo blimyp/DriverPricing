@@ -291,7 +291,7 @@ function AccountActions({
                                 תאריך
                             </label>
 
-                            <div className="transactionInputWrapper">
+                            <div className="form-control transactionInputWrapper">
                                 <CalendarDays
                                     size={19}
                                     strokeWidth={1.9}
@@ -316,7 +316,7 @@ function AccountActions({
                                 סכום
                             </label>
 
-                            <div className="transactionInputWrapper">
+                            <div className="form-control transactionInputWrapper">
                                 <WalletCards
                                     size={19}
                                     strokeWidth={1.9}
@@ -349,7 +349,7 @@ function AccountActions({
                                 תיאור
                             </label>
 
-                            <div className="transactionInputWrapper transactionTextareaWrapper">
+                            <div className="form-control form-control-multiline transactionInputWrapper transactionTextareaWrapper">
                                 <FileText
                                     size={19}
                                     strokeWidth={1.9}

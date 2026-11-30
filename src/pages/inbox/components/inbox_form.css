@@ -47,46 +47,8 @@
     font-weight: 600;
 }
 
-.inbox-form-field input,
-.inbox-form-field textarea {
-    width: 100%;
-
-    box-sizing: border-box;
-
-    padding: 12px 14px;
-
-    border: 1px solid #dcdcdc;
-    border-radius: 10px;
-
-    background: #ffffff;
-
-    font: inherit;
-
-    outline: none;
-
-    transition:
-        border-color 0.2s ease,
-        box-shadow 0.2s ease;
-}
-
 .inbox-form-field textarea {
     min-height: 140px;
-
-    resize: vertical;
-}
-
-.inbox-form-field input:focus,
-.inbox-form-field textarea:focus {
-    border-color: #777;
-
-    box-shadow:
-        0 0 0 3px rgba(0, 0, 0, 0.04);
-}
-
-.inbox-form-field input:disabled,
-.inbox-form-field textarea:disabled {
-    opacity: 0.65;
-    cursor: not-allowed;
 }
 
 .inbox-form-actions {
