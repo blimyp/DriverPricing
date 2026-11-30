@@ -27,7 +27,9 @@ export function calculateFixedCostPerKm({ vehicle, settings, fleetSize }) {
 
     const fixedYearly =
         toNumber(vehicle.insurance_yearly) +
-        toNumber(vehicle.other_fixed_yearly)
+        toNumber(vehicle.test_license_yearly) +
+        toNumber(vehicle.safety_officer_yearly) +
+        toNumber(vehicle.tracking_yearly)
 
     const overheadYearly =
         (toNumber(settings.company_overhead_monthly) * 12) /

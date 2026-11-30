@@ -1,7 +1,7 @@
 import { supabase } from '../lib/supabaseClient'
 
 const VEHICLE_COLUMNS =
-    'id, owner_id, name, vehicle_type, manufacture_year, purchase_price, financing_monthly_interest, insurance_yearly, other_fixed_yearly, annual_km_estimate, created_at'
+    'id, owner_id, name, vehicle_type, manufacture_year, purchase_price, financing_monthly_interest, insurance_yearly, test_license_yearly, safety_officer_yearly, tracking_yearly, annual_km_estimate, created_at'
 
 export async function getVehicles(ownerId) {
     if (!ownerId) return []
