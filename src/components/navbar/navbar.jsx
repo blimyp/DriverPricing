@@ -30,7 +30,6 @@ function Navbar() {
 
     // אותם פריטים כמו בתפריט הפרופיל, כדי שיהיו זמינים גם בטלפון
     const userLinks = [
-        { to: '/trips', label: 'הנסיעות שלי' },
         { to: '/account', label: 'הארנק שלי' },
         { to: '/inbox', label: isAdmin ? 'פניות לקוח' : 'פניות למנהל המערכת' },
         ...(isAdmin ? [{ to: '/drivers', label: 'ניהול נהגים' }] : []),

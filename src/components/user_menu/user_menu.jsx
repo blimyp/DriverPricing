@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
-    Car,
     ChevronDown,
     Contact,
     LogOut,
@@ -98,15 +97,6 @@ function UserMenu() {
                     className="user-menu-dropdown"
                     role="menu"
                 >
-                    <button
-                        type="button"
-                        className="user-menu-item"
-                        onClick={() => goTo('/trips')}
-                    >
-                        <Car className="user-menu-item-icon" aria-hidden="true" />
-                        <span>הנסיעות שלי</span>
-                    </button>
-
                     <button
                         type="button"
                         className="user-menu-item"

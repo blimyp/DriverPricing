@@ -13,7 +13,6 @@ import './styles/form_field.css'
 import PricingPage from './pages/pricing/PricingPage'
 import HomePage from './pages/home/HomePage'
 import AccountPage from './pages/account/Account'
-import TripsPage from './pages/trips/TripsPages'
 import PricesSettingsPage from './pages/prices_settings/PricesSettingsPage'
 import InboxPage from './pages/inbox/InboxPage'
 import DriverPage from './pages/driver/DriverPage'
@@ -30,7 +29,6 @@ const PAGE_TITLES = {
   '/home': 'דף הבית',
   '/driver': 'אזור הנהג',
   '/pricing': 'תמחור נסיעה',
-  '/trips': 'הנסיעות שלי',
   '/account': 'הארנק שלי',
   '/about': 'אודות',
   '/prices': 'הגדרות תמחור',
@@ -108,17 +106,6 @@ function App() {
             : isDriver
               ? <Navigate to="/driver" replace />
               : <PricingPage />
-        }
-      />
-
-      <Route
-        path="/trips"
-        element={
-          !user
-            ? <Navigate to="/login" replace />
-            : isDriver
-              ? <Navigate to="/driver" replace />
-              : <TripsPage />
         }
       />
 

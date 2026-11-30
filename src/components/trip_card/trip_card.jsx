@@ -2,11 +2,10 @@ import {
     CalendarDays,
     MapPin,
 } from 'lucide-react'
-import BackgroundSection from '../../../../components/background_section/background_section'
 
 import './trip_card.css'
 
-function TripCard({ trip, index }) {
+function TripCard({ trip }) {
     function formatPrice(value) {
         const numericValue = Number(value)
 
@@ -79,18 +78,11 @@ function TripCard({ trip, index }) {
     }
 
     return (
-        <BackgroundSection withMovingLines={false}>
-            <article
+        <article
                 className="trip-card"
-                key={trip.id}
-                style={{ '--trip-index': index, }}
             >
                 <div className="trip-card__header">
                     <div className="trip-card__route-point">
-                        <div className="trip-card__route-icon">
-                            <MapPin strokeWidth={1.9} aria-hidden="true" />
-                        </div>
-
                         <div>
                             <span>מוצא</span>
                             <strong>{trip.origin || 'לא צוין'}</strong>
@@ -119,10 +111,6 @@ function TripCard({ trip, index }) {
                         <div className='trip-card__route-point-last'>
                             <span>יעד</span>
                             <strong>{trip.destination || 'לא צוין'}</strong>
-                        </div>
-
-                        <div className="trip-card__route-icon">
-                            <MapPin strokeWidth={1.9} aria-hidden="true" />
                         </div>
                     </div>
                 </div >
@@ -169,8 +157,7 @@ function TripCard({ trip, index }) {
                         </strong>
                     </div>
                 </footer>
-            </article >
-        </BackgroundSection>
+        </article>
     )
 }
 

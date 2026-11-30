@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../contexts/AuthContext";
 import { supabase } from "../../lib/supabaseClient";
 import "./Account.css";
 import AccountActions from "./components/account_actions";
+import Popup from "../../components/popup/popup";
+import TripCard from "../../components/trip_card/trip_card";
 
 function getDateParts(dateString) {
     const [year, month, day] = dateString.split("-").map(Number);
@@ -73,9 +74,10 @@ function formatMoney(amount) {
 
 function AccountPage() {
     const { user } = useAuth();
-    const navigate = useNavigate();
 
     const [transactions, setTransactions] = useState([]);
+    const [trips, setTrips] = useState([]);
+    const [selectedTrip, setSelectedTrip] = useState(null);
     const [groupBy, setGroupBy] = useState("month");
 
     function openTrip(transaction) {
@@ -83,7 +85,11 @@ function AccountPage() {
             return;
         }
 
-        navigate(`/trips?tripId=${transaction.tripId}`);
+        const trip = trips.find((currentTrip) => currentTrip.id === transaction.tripId);
+
+        if (trip) {
+            setSelectedTrip(trip);
+        }
     }
 
     async function handleAddTransaction(transaction) {
@@ -163,6 +169,8 @@ function AccountPage() {
                     amount: Number(trip.calculated_price ?? 0),
                     tripId: trip.id,
                 }));
+
+            setTrips(tripsResult.data ?? []);
 
             setTransactions([
                 ...manualTransactions,
@@ -351,7 +359,7 @@ function AccountPage() {
                                                 }
                                             }}
                                             tabIndex={isTrip ? 0 : undefined}
-                                            role={isTrip ? "link" : undefined}
+                                            role={isTrip ? "button" : undefined}
                                         >
                                             <td>{formatDate(transaction.date)}</td>
 
@@ -370,7 +378,7 @@ function AccountPage() {
                                                         <button
                                                             type="button"
                                                             className="trip-navigation-button"
-                                                            aria-label="מעבר לנסיעה"
+                                                            aria-label="הצגת פרטי הנסיעה"
                                                             onClick={(event) => {
                                                                 event.stopPropagation();
                                                                 openTrip(transaction);
@@ -395,6 +403,20 @@ function AccountPage() {
                     </table>
                 </div>
             </section>
+
+            <Popup
+                isOpen={Boolean(selectedTrip)}
+                onClose={() => setSelectedTrip(null)}
+                titleId="trip-popup-title"
+            >
+                <div className="trip-popup" dir="rtl">
+                    <h2 id="trip-popup-title" className="visually-hidden">
+                        פרטי הנסיעה
+                    </h2>
+
+                    {selectedTrip && <TripCard trip={selectedTrip} />}
+                </div>
+            </Popup>
         </main>
     );
 }
