@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import {
     Car,
     ChevronDown,
+    Contact,
     LogOut,
     MessageSquare,
     Users,
@@ -113,6 +114,15 @@ function UserMenu() {
                     >
                         <Wallet className="user-menu-item-icon" aria-hidden="true" />
                         <span>הארנק שלי</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        className="user-menu-item"
+                        onClick={() => goTo('/customers')}
+                    >
+                        <Contact className="user-menu-item-icon" aria-hidden="true" />
+                        <span>יומן לקוחות</span>
                     </button>
 
                     <button

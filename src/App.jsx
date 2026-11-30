@@ -17,6 +17,7 @@ import PricesSettingsPage from './pages/prices_settings/PricesSettingsPage'
 import InboxPage from './pages/inbox/InboxPage'
 import DriverPage from './pages/driver/DriverPage'
 import DriversPage from './pages/drivers/DriversPage'
+import CustomersPage from './pages/customers/CustomersPage'
 import AccessibilityStatementPage from './pages/accessibility/AccessibilityStatementPage'
 
 const SITE_TITLE = 'ממשק תמחור נסיעה'
@@ -34,6 +35,7 @@ const PAGE_TITLES = {
   '/prices': 'הגדרות תמחור',
   '/inbox': 'פניות',
   '/drivers': 'ניהול נהגים',
+  '/customers': 'יומן לקוחות',
   '/accessibility': 'הצהרת נגישות',
 }
 
@@ -160,6 +162,17 @@ function App() {
             : isDriver
               ? <Navigate to="/driver" replace />
               : <InboxPage />
+        }
+      />
+
+      <Route
+        path="/customers"
+        element={
+          !user
+            ? <Navigate to="/login" replace />
+            : isDriver
+              ? <Navigate to="/driver" replace />
+              : <CustomersPage />
         }
       />
 
