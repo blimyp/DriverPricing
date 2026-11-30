@@ -1,0 +1,280 @@
+.sendQuotePopup {
+    width: min(520px, calc(100vw - 32px));
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+    padding: 44px 30px 28px;
+    box-sizing: border-box;
+
+    color: #163b37;
+    text-align: right;
+    background:
+        radial-gradient(circle at 90% 0%, rgba(7, 159, 141, 0.12), transparent 32%),
+        #ffffff;
+    border: 1px solid #dcece7;
+    border-radius: 26px;
+    box-shadow:
+        0 28px 80px rgba(5, 50, 44, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.sendQuoteHeader {
+    margin-bottom: 22px;
+}
+
+.sendQuoteHeader h2 {
+    margin: 0;
+    color: #123d38;
+    font-size: 26px;
+    line-height: 1.2;
+}
+
+.sendQuoteHeader p {
+    margin: 7px 0 0;
+    color: #657d78;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.sendQuoteForm {
+    display: grid;
+    gap: 18px;
+}
+
+.sendQuoteTabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    padding: 5px;
+    background: #f0f6f4;
+    border-radius: 999px;
+}
+
+.sendQuoteTabs button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 40px;
+    padding: 0 10px;
+
+    color: #315c57;
+    background: transparent;
+    border: 0;
+    border-radius: 999px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.sendQuoteTabs button.isActive {
+    color: #ffffff;
+    background: #079f8d;
+}
+
+.sendQuoteField {
+    display: grid;
+    gap: 8px;
+}
+
+.sendQuoteField label {
+    color: #315c57;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.sendQuoteInput {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #6b817d;
+}
+
+.sendQuoteInput input {
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    color: #173d38;
+    background: transparent;
+    border: 0;
+    outline: 0;
+    font: inherit;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.sendQuoteCombo {
+    position: relative;
+}
+
+.sendQuoteClear {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    color: #6b817d;
+    background: #eef4f2;
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.sendQuoteClear:hover:not(:disabled) {
+    color: #123d38;
+    background: #dff2ec;
+}
+
+/* רשימה נפתחת מתחת לשדה החיפוש */
+.sendQuoteDropdown {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    left: 0;
+    z-index: 5;
+
+    max-height: 240px;
+    overflow-y: auto;
+    margin: 0;
+    padding: 4px;
+    list-style: none;
+
+    background: #ffffff;
+    border: 1px solid #dcece7;
+    border-radius: 16px;
+    box-shadow: 0 16px 36px rgba(5, 50, 44, 0.16);
+}
+
+.sendQuoteEmpty {
+    padding: 14px;
+    color: #657d78;
+    font-size: 14px;
+    text-align: center;
+}
+
+.sendQuoteOption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px;
+
+    color: #173d38;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.sendQuoteOption.isHighlighted {
+    background: #e6f6f2;
+}
+
+.sendQuoteSelectedEmail {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    padding-inline-start: 6px;
+    color: #079f8d;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.sendQuoteCustomerName {
+    font-weight: 400;
+}
+
+.sendQuoteCustomerEmail {
+    overflow: hidden;
+    color: #6b817d;
+    font-size: 13px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.sendQuoteWarning {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 14px;
+
+    color: #8a3b10;
+    background: #fff4e8;
+    border: 1px solid #f6d4b1;
+    border-radius: 14px;
+    font-size: 14px;
+}
+
+.sendQuoteWarning button {
+    margin-inline-start: auto;
+    padding: 6px 12px;
+    color: #8a3b10;
+    background: #ffffff;
+    border: 1px solid #f0c393;
+    border-radius: 999px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.sendQuoteError {
+    margin: 0;
+    color: #c8333a;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.sendQuoteSubmit {
+    min-height: 50px;
+    padding: 0 24px;
+    color: #06312b;
+    background: linear-gradient(135deg, #78f2c9, #47dfa0 48%, #16c79a);
+    border: 0;
+    border-radius: 12px;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.sendQuoteSubmit:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.sendQuoteSuccess {
+    display: grid;
+    justify-items: center;
+    gap: 8px;
+    padding: 10px 0;
+    color: #079f8d;
+    text-align: center;
+}
+
+.sendQuoteSuccess p {
+    margin: 6px 0 0;
+    color: #315c57;
+}
+
+.sendQuoteSuccess strong {
+    color: #123d38;
+    margin-bottom: 14px;
+}
+
+.sendQuoteSuccess .sendQuoteSubmit {
+    min-width: 160px;
+}
+
+@media (max-width: 480px) {
+    .sendQuotePopup {
+        padding: 44px 18px 22px;
+    }
+
+    .sendQuoteTabs button {
+        font-size: 13px;
+    }
+}

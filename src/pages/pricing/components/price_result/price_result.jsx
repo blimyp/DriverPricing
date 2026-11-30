@@ -4,6 +4,9 @@ import { useAuth } from "../../../../contexts/AuthContext"
 import { saveTrip } from "../../../../services/tripsService"
 import { calculateTripPrice } from "../../../../utils/pricingEngine"
 import { getDriverCostLabel } from "../../../../utils/driverCost"
+import { TRIP_TYPE_LABELS } from "../../../../utils/pricingEngine"
+import { VEHICLE_TYPE_LABELS } from "../../../../utils/vehicles"
+import SendQuotePopup from "../send_quote/send_quote_popup"
 
 const formatHours = (hours) =>
     `${Number(hours.toFixed(2)).toLocaleString('he-IL')} ש׳`
@@ -13,6 +16,21 @@ const formatMoney = (value) =>
         minimumFractionDigits: 0,
         maximumFractionDigits: 0,
     })}`
+
+const formatDateTime = (value) => {
+    const date = new Date(value)
+
+    if (!value || Number.isNaN(date.getTime())) return ''
+
+    return date.toLocaleString('he-IL', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'numeric',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+    })
+}
 
 function PriceResult({
     styles,
@@ -27,6 +45,7 @@ function PriceResult({
     const [saveMessage, setSaveMessage] = useState('')
     const [saveError, setSaveError] = useState('')
     const [showDetails, setShowDetails] = useState(false)
+    const [isSendQuoteOpen, setIsSendQuoteOpen] = useState(false)
 
     // בהקפצה – זמן הנסיעה מהמפה. ברכב צמוד – השעות שהוזנו
     const driverHours =
@@ -131,6 +150,30 @@ function PriceResult({
             { key: 'regular', title: 'מחיר הנסיעה', data: regular },
         ]
 
+    // מה שהלקוח יראה במייל – בלי עלויות ורווח
+    // מוצא, תחנות ויעד – בשורה אחת לפי סדר הנסיעה
+    const route = [form.origin, ...form.stops, form.destination]
+        .map((point) => (point || '').trim())
+        .filter(Boolean)
+        .join(' ← ')
+
+    const quoteRows = [
+        { label: 'כיוון', value: form.isRoundTrip ? 'הלוך חזור' : 'הלוך' },
+        { label: 'מסלול', value: route },
+        { label: 'מועד הנסיעה', value: formatDateTime(form.startTime) },
+        ...(form.tripType === 'dedicated'
+            ? [{ label: 'מועד סיום', value: formatDateTime(form.endTime) }]
+            : []),
+        { label: 'סוג נסיעה', value: TRIP_TYPE_LABELS[form.tripType] || '' },
+        { label: 'סוג רכב', value: VEHICLE_TYPE_LABELS[vehicle.vehicle_type] || vehicle.vehicle_type || '' },
+    ]
+
+    const quotePrices = routes.map((route) => ({
+        title: route.title,
+        net: formatMoney(route.data.net),
+        gross: formatMoney(route.data.gross),
+    }))
+
     return (
         <section className={styles.priceResult}>
 
@@ -226,7 +269,14 @@ function PriceResult({
                 >
                     {saveLoading
                         ? 'שומר נסיעה...'
-                        : 'שמירת נסיעה'}
+                        : 'הוספת הנסיעה לארנק שלי'}
+                </button>
+
+                <button
+                    type="button"
+                    onClick={() => setIsSendQuoteOpen(true)}
+                >
+                    שליחת הצעה ללקוח
                 </button>
 
                 {saveMessage && (
@@ -241,6 +291,15 @@ function PriceResult({
                     </p>
                 )}
             </div>
+
+            {isSendQuoteOpen && (
+                <SendQuotePopup
+                    onClose={() => setIsSendQuoteOpen(false)}
+                    userId={user?.id}
+                    rows={quoteRows}
+                    prices={quotePrices}
+                />
+            )}
         </section>
     )
 }
